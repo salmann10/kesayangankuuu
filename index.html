@@ -722,255 +722,260 @@
             }
         }
 
-        /* ── COLLAGE GALLERY ── */
+        /* ═══════════════════════════════════════════════════
+           COLLAGE — MASONRY WITH ORIGINAL ASPECT RATIOS
+           ═══════════════════════════════════════════════════ */
         #collage {
             padding: 6rem 1.2rem 4rem;
-            position: relative;
         }
         .collage-header {
             text-align: center;
             margin-bottom: 3rem;
         }
 
+        /* Masonry columns */
         .collage-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: repeat(4, 180px);
-            gap: 12px;
-            max-width: 1100px;
+            column-count: 3;
+            column-gap: 14px;
+            max-width: 1200px;
             margin: 0 auto;
-            position: relative;
+            padding: 0 4px;
         }
 
         .collage-item {
-            position: relative;
-            overflow: hidden;
+            break-inside: avoid;
+            margin-bottom: 14px;
             border-radius: var(--radius-sm);
+            overflow: hidden;
             cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-            transform: scale(1);
+            position: relative;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
             will-change: transform;
+            transform: translateY(0);
         }
-        .collage-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.4) 100%);
-            opacity: 0;
-            transition: opacity 0.4s;
-            pointer-events: none;
-            z-index: 2;
-        }
-        .collage-item:hover::after,
-        .collage-item.active::after {
-            opacity: 1;
-        }
+
         .collage-item:hover {
-            transform: scale(1.03) translateY(-4px);
-            box-shadow: 0 16px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 179, 181, 0.08);
-            z-index: 10;
-        }
-        .collage-item:active {
-            transform: scale(0.95);
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(255, 179, 181, 0.05);
+            border-color: rgba(255, 179, 181, 0.15);
+            z-index: 5;
         }
 
         .collage-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
             display: block;
-            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .collage-item:hover img {
-            transform: scale(1.08);
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.5s ease;
+            filter: brightness(0.95) saturate(1.02);
+            will-change: transform;
         }
 
-        .collage-item .collage-label {
+        .collage-item:hover img {
+            transform: scale(1.03);
+            filter: brightness(1.05) saturate(1.08);
+        }
+
+        /* Overlay label on hover */
+        .collage-item .item-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 1.2rem 1rem 0.8rem;
-            background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-            color: var(--cream);
+            padding: 2rem 1.2rem 1.2rem;
+            background: linear-gradient(transparent, rgba(10, 0, 4, 0.7));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .collage-item:hover .item-overlay {
+            opacity: 1;
+        }
+        .collage-item .item-overlay span {
             font-family: 'Cormorant Garamond', serif;
             font-size: 0.85rem;
             font-style: italic;
-            font-weight: 400;
-            letter-spacing: 0.05em;
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 3;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            color: var(--cream);
+            letter-spacing: 0.04em;
         }
-        .collage-item:hover .collage-label,
-        .collage-item.active .collage-label {
-            transform: translateY(0);
+        .collage-item .item-overlay .mat-icon {
+            font-size: 1.2rem;
+            color: var(--blush);
+            vertical-align: middle;
+            margin-right: 4px;
         }
 
-        /* Individual item sizes — acak & tidak beraturan */
-        .collage-item:nth-child(1) {
-            grid-column: span 2;
-            grid-row: span 2;
-        }
-        .collage-item:nth-child(2) {
-            grid-column: span 1;
-            grid-row: span 1;
-        }
-        .collage-item:nth-child(3) {
-            grid-column: span 1;
-            grid-row: span 2;
-        }
-        .collage-item:nth-child(4) {
-            grid-column: span 1;
-            grid-row: span 1;
-        }
-        .collage-item:nth-child(5) {
-            grid-column: span 1;
-            grid-row: span 1;
-        }
-        .collage-item:nth-child(6) {
-            grid-column: span 2;
-            grid-row: span 1;
-        }
-        .collage-item:nth-child(7) {
-            grid-column: span 1;
-            grid-row: span 1;
-        }
-        .collage-item:nth-child(8) {
-            grid-column: span 1;
-            grid-row: span 2;
-        }
-
-        /* Lightbox overlay */
-        .lightbox-overlay {
+        /* Lightbox */
+        #lightbox {
             position: fixed;
             inset: 0;
+            z-index: 300;
+            display: none;
+            align-items: center;
+            justify-content: center;
             background: rgba(10, 0, 4, 0.92);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            z-index: 300;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            cursor: zoom-out;
+        }
+        #lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+        #lightbox .lb-inner {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.7);
+            transform: scale(0.92);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: default;
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        #lightbox.active .lb-inner {
+            transform: scale(1);
+        }
+        #lightbox .lb-inner img {
+            display: block;
+            max-width: 90vw;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .lb-close {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.5s ease;
-            padding: 2rem;
-        }
-        .lightbox-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .lightbox-overlay .lightbox-content {
-            max-width: 80vw;
-            max-height: 85vh;
-            border-radius: var(--radius-md);
-            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
-            transform: scale(0.9) translateY(30px);
-            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-        }
-        .lightbox-overlay.active .lightbox-content {
-            transform: scale(1) translateY(0);
-        }
-        .lightbox-overlay .lightbox-content img {
-            width: 100%;
-            height: 100%;
-            max-height: 85vh;
-            object-fit: contain;
-            border-radius: var(--radius-md);
-            display: block;
-        }
-        .lightbox-overlay .lightbox-close {
-            position: absolute;
-            top: -50px;
-            right: 0;
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 2.5rem;
+            color: var(--cream);
             cursor: pointer;
-            transition: color 0.3s, transform 0.3s;
-            padding: 0.5rem;
-            font-family: 'Jost', sans-serif;
+            transition: all 0.3s;
+            z-index: 10;
+            font-size: 1.4rem;
+            backdrop-filter: blur(8px);
         }
-        .lightbox-overlay .lightbox-close:hover {
-            color: var(--blush);
+        .lb-close:hover {
+            background: rgba(255, 179, 181, 0.2);
+            border-color: var(--blush);
             transform: rotate(90deg);
         }
-        .lightbox-overlay .lightbox-label {
+        .lb-counter {
             position: absolute;
-            bottom: -40px;
-            left: 0;
-            color: rgba(255, 255, 255, 0.6);
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.2rem;
-            font-style: italic;
-            letter-spacing: 0.05em;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(251, 249, 245, 0.4);
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(8px);
+            font-size: 1.6rem;
+            z-index: 10;
+        }
+        .lb-nav:hover {
+            background: rgba(255, 179, 181, 0.15);
+            border-color: rgba(255, 179, 181, 0.3);
+        }
+        .lb-nav.prev {
+            left: 20px;
+        }
+        .lb-nav.next {
+            right: 20px;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 820px) {
             .collage-grid {
-                grid-template-columns: repeat(2, 1fr);
-                grid-template-rows: repeat(6, 140px);
-                gap: 8px;
+                column-count: 2;
+                column-gap: 10px;
             }
-            .collage-item:nth-child(1) {
-                grid-column: span 2;
-                grid-row: span 2;
+            .collage-item {
+                margin-bottom: 10px;
+                border-radius: 10px;
             }
-            .collage-item:nth-child(2) {
-                grid-column: span 1;
-                grid-row: span 1;
+            .collage-item .item-overlay {
+                padding: 1.2rem 0.8rem 0.8rem;
             }
-            .collage-item:nth-child(3) {
-                grid-column: span 1;
-                grid-row: span 1;
+            .collage-item .item-overlay span {
+                font-size: 0.7rem;
             }
-            .collage-item:nth-child(4) {
-                grid-column: span 1;
-                grid-row: span 1;
+            .lb-nav {
+                width: 38px;
+                height: 38px;
+                font-size: 1.2rem;
             }
-            .collage-item:nth-child(5) {
-                grid-column: span 1;
-                grid-row: span 1;
+            .lb-nav.prev {
+                left: 10px;
             }
-            .collage-item:nth-child(6) {
-                grid-column: span 2;
-                grid-row: span 1;
+            .lb-nav.next {
+                right: 10px;
             }
-            .collage-item:nth-child(7) {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-            .collage-item:nth-child(8) {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-            .lightbox-overlay .lightbox-content {
-                max-width: 92vw;
-                max-height: 70vh;
-            }
-            .lightbox-overlay .lightbox-close {
-                top: -40px;
-                font-size: 2rem;
-            }
-            .lightbox-overlay .lightbox-label {
-                bottom: -32px;
-                font-size: 1rem;
+            .lb-close {
+                width: 36px;
+                height: 36px;
+                font-size: 1.2rem;
+                top: 10px;
+                right: 12px;
             }
         }
 
         @media (max-width: 480px) {
             .collage-grid {
-                grid-template-rows: repeat(6, 100px);
-                gap: 6px;
+                column-count: 2;
+                column-gap: 8px;
             }
-            .collage-item .collage-label {
-                font-size: 0.65rem;
-                padding: 0.6rem 0.6rem 0.4rem;
+            .collage-item {
+                margin-bottom: 8px;
+                border-radius: 8px;
+            }
+            #lightbox {
+                padding: 0.5rem;
+            }
+            #lightbox .lb-inner img {
+                max-width: 98vw;
+                max-height: 90vh;
+            }
+            .lb-counter {
+                font-size: 0.6rem;
+                padding: 0.3rem 0.8rem;
+                bottom: 12px;
             }
         }
 
@@ -1822,33 +1827,6 @@
             font-variation-settings: 'FILL' 1, 'wght' 300;
         }
 
-        /* ── CUSTOM INSTRUCTION BOX ── */
-        .custom-instruction {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 179, 181, 0.12);
-            border-radius: var(--radius-md);
-            padding: 1.2rem 1.5rem;
-            max-width: 800px;
-            margin: 2rem auto 0;
-            text-align: left;
-            font-size: 0.8rem;
-            color: rgba(251, 249, 245, 0.6);
-            line-height: 1.8;
-            position: relative;
-        }
-        .custom-instruction strong {
-            color: var(--blush);
-            font-weight: 500;
-        }
-        .custom-instruction code {
-            background: rgba(0, 0, 0, 0.3);
-            padding: 0.1rem 0.5rem;
-            border-radius: 4px;
-            font-family: 'Jost', monospace;
-            font-size: 0.75rem;
-            color: var(--cream);
-        }
-
         /* ── RESPONSIVE ── */
         @media (max-width: 640px) {
             .gateway-card {
@@ -1927,41 +1905,18 @@
             }
 
             .collage-grid {
-                grid-template-columns: repeat(2, 1fr);
-                grid-template-rows: repeat(6, 120px);
-                gap: 8px;
+                column-count: 2;
+                column-gap: 8px;
             }
-            .collage-item:nth-child(1) {
-                grid-column: span 2;
-                grid-row: span 2;
+            .collage-item {
+                margin-bottom: 8px;
+                border-radius: 8px;
             }
-            .collage-item:nth-child(2) {
-                grid-column: span 1;
-                grid-row: span 1;
+            .collage-item .item-overlay {
+                padding: 1rem 0.6rem 0.6rem;
             }
-            .collage-item:nth-child(3) {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-            .collage-item:nth-child(4) {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-            .collage-item:nth-child(5) {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-            .collage-item:nth-child(6) {
-                grid-column: span 2;
-                grid-row: span 1;
-            }
-            .collage-item:nth-child(7) {
-                grid-column: span 1;
-                grid-row: span 1;
-            }
-            .collage-item:nth-child(8) {
-                grid-column: span 1;
-                grid-row: span 1;
+            .collage-item .item-overlay span {
+                font-size: 0.6rem;
             }
 
             .letter-card {
@@ -2074,22 +2029,14 @@
                 font-size: 1.6rem;
             }
             #collage,
-            #story,
             #letter,
             #journey,
             #music,
             #future-letter {
                 padding: 4rem 0.8rem 3rem;
             }
-            .collage-header,
-            .story-header {
+            .collage-header {
                 margin-bottom: 2rem;
-            }
-
-            .custom-instruction {
-                padding: 1rem;
-                font-size: 0.7rem;
-                margin: 1.5rem 0.5rem 0;
             }
 
             .footer-name {
@@ -2104,24 +2051,59 @@
         }
 
         @media (max-width: 400px) {
+            .gateway-card {
+                padding: 1.6rem 1rem 1.4rem;
+            }
+            .gateway-title {
+                font-size: 1.4rem;
+            }
+            .numpad {
+                max-width: 200px;
+                gap: 6px;
+            }
+            .num-btn {
+                font-size: 1.1rem;
+                padding: 0.5rem 0;
+            }
             .collage-grid {
-                grid-template-rows: repeat(6, 90px);
-                gap: 5px;
+                column-count: 2;
+                column-gap: 6px;
             }
-            .collage-item .collage-label {
-                font-size: 0.55rem;
-                padding: 0.4rem 0.4rem 0.3rem;
+            .collage-item {
+                margin-bottom: 6px;
+                border-radius: 6px;
             }
-            .lightbox-overlay .lightbox-content {
-                max-width: 95vw;
+            .fragments-area {
+                height: 300px;
             }
-            .lightbox-overlay .lightbox-close {
-                top: -32px;
+            .memory-fragment {
+                width: 46px;
+                height: 46px;
+            }
+            .memory-fragment .mat-icon {
+                font-size: 1rem;
+            }
+            .mem-card {
+                width: 170px;
+            }
+            .center-orbit {
+                width: 60px;
+                height: 60px;
+            }
+            .center-orbit .mat-icon {
+                font-size: 1.3rem;
+            }
+            .hero-title {
+                font-size: 2.4rem;
+            }
+            .count-num {
                 font-size: 1.6rem;
             }
-            .lightbox-overlay .lightbox-label {
-                bottom: -28px;
-                font-size: 0.85rem;
+            .count-item {
+                min-width: 32px;
+            }
+            .count-sep {
+                font-size: 1.2rem;
             }
         }
 
@@ -2156,9 +2138,6 @@
             .memory-fragment .mat-icon {
                 font-size: 1rem;
             }
-            .collage-grid {
-                grid-template-rows: repeat(6, 80px);
-            }
         }
     </style>
 </head>
@@ -2183,14 +2162,14 @@
             <div class="lock-ring">
                 <span class="mat-icon">lock</span>
             </div>
-            <h1 class="gateway-title">Teka-teki Katresnan</h1>
-            <p class="gateway-sub">"Gunggunge tanggal lan sasi kelairanku"</p>
+            <h1 class="gateway-title">Masukkan Sandi</h1>
+            <p class="gateway-sub">"Tambahken Bulan dan Tanggal Lahir"</p>
             <div class="pin-dots" id="pin-dots">
                 <div class="pin-dot" id="dot-0"></div>
                 <div class="pin-dot" id="dot-1"></div>
             </div>
             <div class="numpad" id="numpad"></div>
-            <p class="unlock-hint" id="unlock-hint">Masukkan tanggal lahirku</p>
+            <p class="unlock-hint" id="unlock-hint">HItung dengan cermat tanpa kakulator</p>
         </div>
     </div>
 
@@ -2212,13 +2191,13 @@
         <section id="hero">
             <div id="flower-3d"></div>
             <div class="hero-content" id="hero-content">
-                <p class="hero-eyebrow">19 Juni 2026 · Ulang Tahun ke-21</p>
+                <p class="hero-eyebrow">19 Juni 2026 · Ulang Tahun ke-21 Sayangku</p>
                 <h1 class="hero-title">
                     <span class="gradient-text">Wirdad</span><br />
                     <span class="gradient-text">Hifa</span>
                     <span class="type-cursor"></span>
                 </h1>
-                <p class="hero-sub">Merayakan dua puluh satu tahun pesona, ketajaman, dan mekar abadi.</p>
+                <p class="hero-sub">Merayakan dua puluh satu tahun berkah, berkah, dan berkah selalu .</p>
                 <div class="countdown-ring">
                     <div class="count-item"><span class="count-num" id="days">00</span><span class="count-label">Hari</span></div>
                     <span class="count-sep">:</span>
@@ -2234,118 +2213,109 @@
             </div>
         </section>
 
-        <!-- ─── COLLAGE GALLERY ─── -->
+        <!-- ═══════════════════════════════════════════════════
+             COLLAGE — 8 PHOTOS WITH ORIGINAL ASPECT RATIOS
+             ═══════════════════════════════════════════════════ -->
         <section id="collage">
             <div class="collage-header reveal">
                 <span class="section-label">Kenangan dalam Bingkai</span>
-                <h2 class="section-title">Kolase 8 Momen</h2>
+                <h2 class="section-title">Kolase 21 Tahun</h2>
                 <div class="divider"></div>
-                <p style="font-size:0.85rem;color:rgba(251,249,245,0.4);margin-top:0.5rem">Klik foto untuk melihat lebih dekat ✦</p>
+                <p style="font-size:0.85rem;color:rgba(251,249,245,0.4);margin-top:0.5rem;letter-spacing:0.04em">
+                    Klik foto untuk melihat lebih dekat ✦
+                </p>
             </div>
 
-            <!-- 8 foto dengan tata letak acak -->
-            <div class="collage-grid reveal">
-                <div class="collage-item" data-label="Momen Bahagia #1">
-                    <img src="img/g1.jpg" alt="Momen 1" loading="lazy" />
-                    <span class="collage-label">Momen Bahagia</span>
+            <div class="collage-grid" id="collageGrid">
+                <!--
+                ═══════════════════════════════════════════════════
+                📸  CARA MENGGANTI FOTO:
+                Ganti URL di src="" dengan URL foto milikmu sendiri.
+                Kamu bisa gunakan layanan seperti:
+                - Google Photos (ambil link langsung)
+                - Imgur (https://imgur.com)
+                - Postimages (https://postimages.org)
+                - Atau upload ke hosting favoritmu.
+
+                Untuk hasil terbaik, gunakan foto dengan berbagai orientasi:
+                - Potrait (tegak)  →  contoh: 400×600
+                - Landscape (mendatar) → contoh: 600×400
+                - Square (persegi) → contoh: 500×500
+
+                Setiap foto akan otomatis mempertahankan rasio aslinya!
+                ═══════════════════════════════════════════════════
+                -->
+                <div class="collage-item" data-index="0">
+                    <img src="img/g1.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #1</span></div>
                 </div>
-                <div class="collage-item" data-label="Cahaya & Senyum">
-                    <img src="img/g2.jpg" alt="Momen 2" loading="lazy" />
-                    <span class="collage-label">Cahaya & Senyum</span>
+                <div class="collage-item" data-index="1">
+                    <img src="img/g2.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #2</span></div>
                 </div>
-                <div class="collage-item" data-label="Tawa Bahagia">
-                    <img src="img/g3.jpg" alt="Momen 3" loading="lazy" />
-                    <span class="collage-label">Tawa Bahagia</span>
+                <div class="collage-item" data-index="2">
+                    <img src="img/g3.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #3</span></div>
                 </div>
-                <div class="collage-item" data-label="Bersinar">
-                    <img src="img/g4.jpg" alt="Momen 4" loading="lazy" />
-                    <span class="collage-label">Bersinar</span>
+                <div class="collage-item" data-index="3">
+                    <img src="img/g4.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #4</span></div>
                 </div>
-                <div class="collage-item" data-label="Momen Manis">
-                    <img src="img/g5.jpg" alt="Momen 5" loading="lazy" />
-                    <span class="collage-label">Momen Manis</span>
+                <div class="collage-item" data-index="4">
+                    <img src="img/g5.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #5</span></div>
                 </div>
-                <div class="collage-item" data-label="Cahaya Bersama">
-                    <img src="img/g6.jpg" alt="Momen 6" loading="lazy" />
-                    <span class="collage-label">Cahaya Bersama</span>
+                <div class="collage-item" data-index="5">
+                    <img src="img/g6.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #6</span></div>
                 </div>
-                <div class="collage-item" data-label="Kebahagiaan">
-                    <img src="img/g7.jpg" alt="Momen 7" loading="lazy" />
-                    <span class="collage-label">Kebahagiaan</span>
+                <div class="collage-item" data-index="6">
+                    <img src="img/g7.jpg" alt="Foto 1" loading="lazy" />
+                    <div class="item-overlay"><span><span class="mat-icon">photo_camera</span> Kenangan #7</span></div>
                 </div>
                 
             </div>
-
-            <!-- Kotak petunjuk custom -->
-            <div class="custom-instruction reveal">
-                <strong>📸 Ganti Foto & Musik:</strong><br />
-                • <strong>Foto Kolase:</strong> Cari tag <code>&lt;div class="collage-grid"&gt;</code> — di dalamnya ada 8 item <code>&lt;div class="collage-item"&gt;</code>. Ganti <code>src="..."</code> dengan URL fotomu, dan ubah teks di <code>&lt;span class="collage-label"&gt;</code> sesuai keinginan.<br />
-                • <strong>Foto Gallery (4 foto polaroid):</strong> Cari <code>&lt;div class="gallery-grid"&gt;</code> di bawah section <code>#story</code>. Ganti <code>src="..."</code> dengan URL fotomu.<br />
-                • <strong>Musik Latar:</strong> Cari tag <code>&lt;audio id="audio"&gt;</code> di bagian bawah HTML. Ganti <code>src="..."</code> dengan URL file MP3 favoritmu.
-            </div>
-
-            <!-- Lightbox -->
-            <div class="lightbox-overlay" id="lightbox">
-                <div class="lightbox-content">
-                    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-                    <img id="lightbox-img" src="" alt="Lightbox" />
-                    <span class="lightbox-label" id="lightbox-label">Momen</span>
-                </div>
-            </div>
         </section>
 
-        <!-- ─── STORY / GALLERY (4 polaroid) ─── -->
-        <section id="story">
-            <div class="story-header reveal">
-                <span class="section-label">Cariyos Kita</span>
-                <h2 class="section-title">A Lifetime of Beauty</h2>
-                <div class="divider"></div>
+        <!-- ─── LIGHTBOX ─── -->
+        <div id="lightbox" onclick="closeLightbox()">
+            <div class="lb-inner" onclick="event.stopPropagation()">
+                <img id="lbImage" src="" alt="Lightbox" />
+                <button class="lb-close" onclick="closeLightbox()" aria-label="Tutup">✕</button>
+                <button class="lb-nav prev" onclick="event.stopPropagation(); navigateLightbox(-1)" aria-label="Sebelumnya">‹</button>
+                <button class="lb-nav next" onclick="event.stopPropagation(); navigateLightbox(1)" aria-label="Selanjutnya">›</button>
+                <div class="lb-counter" id="lbCounter">1 / 8</div>
             </div>
-            <div class="gallery-grid">
-                <div class="polaroid reveal reveal-delay-1" style="--rot:-3deg;position:relative;overflow:hidden">
-                    <div class="shimmer"></div>
-                    <img class="polaroid-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3M_xJd4Ksb30A-aIfsnA_QrvzvrulQGGhKO0uw9BdNpxaDFPmzEXd_Lsa-g2kT3l751oSW59PL-DVK8DCUiVcayKbADesz4DPET1nwhtM2SE1WCxbbpotzfhWTNzqHEbaJfvGTr9LrXAf174Rz_sO1smM5Mcr4vvP7wZ4R3Zz8K6uuU9QS77A5TXCIsP1SxHgfv-WuDIXEqylTR1OUaoWlvLPM5AYLxQXOfv5CE3Ah-ne7rxnptMIxkSIFo08VeBmfO903TZQnRY" alt="Radiance" loading="lazy" />
-                    <p class="polaroid-label">Radiance</p>
-                </div>
-                <div class="polaroid reveal reveal-delay-2" style="--rot:2deg;position:relative;overflow:hidden">
-                    <div class="shimmer"></div>
-                    <img class="polaroid-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpJ6ojowubFQWPNnWQz8xWz5Dl6orlvuIZQsaPOI0Sx6nDGwyRv7s1spzH0-n6VaxEBR7tauTkYWVa4pJd33l4uO20lME5XDx5X0IF2zxxb8muNzyjcE3Q-yhzKl1N7blcOLq4--lDTgtJuSosnfzQq7bvGLZSva5d2l7kMp7PIOVHDxQLvFNq-8Y4kUt_T6mN8DdIHxdOU1YlOAfyexakfX1mqpjv5C8qIpcTA1XiLZcN1IU-KvYj5LGOSFOvtYEF9-fweDO-7JE" alt="Elegance" loading="lazy" />
-                    <p class="polaroid-label">Elegance</p>
-                </div>
-                <div class="polaroid reveal reveal-delay-3" style="--rot:-2deg;position:relative;overflow:hidden">
-                    <div class="shimmer"></div>
-                    <img class="polaroid-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8AH4R2fVZ8rhn8zTZri6csbDi6IYbTA_4hRkm5sp-SbDd2cIy97sZsPZM-53F0Z8uZEz6jR3RwtPMM_tXBd5_YcQHXykZ7Y6uh8HNZqnlH7j8XCbVbTvWjWb0egeYjz4CKAiw9W1OY3Ba7QtRPmWEJZBo34gs8KVx4y6EibgDqbF6JhKkTJdBVize2jCtv_ZR7BBYMAth38Wu7BafR8SX5LNFIBt50cpVfoSEnkenuq0eswdabu5XzsQHebuXeCK8ba5lvRTrjEg" alt="Celebration" loading="lazy" />
-                    <p class="polaroid-label">Celebration</p>
-                </div>
-                <div class="polaroid reveal reveal-delay-1" style="--rot:3deg;position:relative;overflow:hidden">
-                    <div class="shimmer"></div>
-                    <img class="polaroid-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkP5o0j1ErFXCd3xmFKPD6PHY5X8TB3iaYCwwulbfZQOt457h9E6q64ohUIB7D2B7HZo83aEbeeaHqCfR6hwp17V7vvtg5qb89nzp7utgExaYkcpfeMVA6bV7RE0eqZYPdcXYvnPZ95ViG2G_2UadpvfyXF4iejtQHt1T7eiiK4053n-lqOWu_N-STDcBlTRaCHSMbX87sq9_uSGaqgv846BQuPmIpOECeeAoLfdvdtLmcx8EcFIM4XqE1dKWd9MZJU1QX_Bc1_m8" alt="Dreams" loading="lazy" />
-                    <p class="polaroid-label">Dreams</p>
-                </div>
-            </div>
-        </section>
+        </div>
 
         <!-- ─── LOVE LETTER ─── -->
         <section id="letter">
             <div class="story-header reveal" style="text-align:center;margin-bottom:3rem;width:100%">
                 <span class="section-label">Surat Katresnan</span>
-                <h2 class="section-title">Kepada Yang Paling Bersinar</h2>
+                <h2 class="section-title">Kepada Kesayanganku</h2>
                 <div class="divider"></div>
             </div>
             <div class="letter-card reveal">
                 <div class="quote-mark">"</div>
                 <span class="letter-date">19 Juni 2026</span>
                 <div class="letter-body">
-                    Wirdad sayang,<br /><br />
-                    Di hari yang <strong>paling istimewa</strong> ini, aku ingin kamu tahu —
-                    bahwa dunia menjadi tempat yang jauh lebih indah sejak kamu ada di dalamnya.
-                    Dua puluh satu tahun bukan hanya tentang angka. Ini tentang setiap tawa,
-                    setiap air mata yang pelan-pelan kamu ubah menjadi kekuatan.<br /><br />
-                    Kamu adalah <strong>karya yang belum selesai</strong>, dan itulah bagian terindahnya.
-                    Setiap harinya kamu berkembang — seperti bunga yang tak pernah berhenti mekar.
-                    Di umur 21 ini, semoga semua yang kamu impikan mulai berjalan <strong>menghampirimu</strong>.<br /><br />
-                    Dengan cinta yang tak habis-habisnya,
-                </div>
+    Alooo sayang,<br /><br />
+
+    Selamat ulang tahun yang ke-21 yaa<br /><br />
+
+    Tidaaa terasa yaa, sayangku sampun 21 tahun. Aku cuma pengen matur bahwea aku bangga biaangetttt sama sayang. Selama ini ayang sampun melewati banyak hal, seneng, sedih, capek gedebag-gedebug, kecewa, tapi ayangku tetap bisa kuat dan terus maju.mungkin tida selalu gampang, tapi ayangg saged sampai di titik ini, dan itu jiannn Josjiss banget.<br /><br />
+
+    Mungkin kadang kamu masih suka ragu sama diri sendiri, tapi percayalah, kamu jauh lebih hebat daripada yang kamu pikirkan. Ojo terlalu keras karo awakmu dewe yaa. Istirahat kalau capek, cerita kalau lagi sedih, dan jangan lupa kalau selalu ada orang yang sayang banget sama kamu.<br /><br />
+
+    Di umur yang baru ini, Mugi Mugi semua hal baik pelan-pelan datang menghampiri sayang yaaa. Semoga kesehatan, kebahagiaan, rezeki, dan semua impian yang sayangku langitkan bisa segera terwujud. Aamiin.<br /><br />
+
+    Matursembahnuwun yaaa sampun hadir di dunia ini dan menjadi bagian dari hidupku huhuuu. Terimakaciii sudah menjadi kamu, dengan segala kurang dan lebihmu.<br /><br />
+
+    Semogaaa di umur sayangg  sekarang, bisa tambah bahagia, tambah lancar lan gacor kabeh urusane, lan diparingi kesehatan terus sayangkuuuuu. ❤️<br /><br />
+
+    with love,<br />
+    <strong>Kesayanganmu ❤️</strong>
+</div>
                 <p class="letter-sign">Dengan segenap hati ✦</p>
             </div>
         </section>
@@ -2353,10 +2323,10 @@
         <!-- ─── JOURNEY / MEMORIES ─── -->
         <section id="journey">
             <div class="reveal">
-                <span class="section-label">Teka-teki Katresnan</span>
+                <span class="section-label">Teka-teki nichhh</span>
                 <h2 class="section-title">Perjalanan 21 Tahun</h2>
                 <div class="divider"></div>
-                <p style="font-size:0.8rem;color:rgba(251,249,245,0.4);margin-top:0.5rem;letter-spacing:0.04em">Sentuh bintang-bintang kenangan untuk mengungkapnya</p>
+                <p style="font-size:0.8rem;color:rgba(251,249,245,0.4);margin-top:0.5rem;letter-spacing:0.04em">Klik bintang-bintang kenangan untuk melihat hehehe</p>
             </div>
             <div class="fragments-area">
                 <div class="center-orbit">
@@ -2365,23 +2335,23 @@
                 </div>
                 <div class="memory-fragment f1" onclick="toggleMem('m1',this)">
                     <span class="mat-icon">child_care</span>
-                    <div class="mem-card" id="m1"><div class="mem-card-inner"><p class="mem-year">19 Juni 2005</p><h3 class="mem-title">A Star is Born</h3><p class="mem-desc">Awal dari perjalanan yang akan mengubah segalanya. Dunia bertambah cahayanya.</p></div></div>
+                    <div class="mem-card" id="m1"><div class="mem-card-inner"><p class="mem-year">19 Juni 2005</p><h3 class="mem-title">A Star is Born</h3><p class="mem-desc">Lahirnya Kesayangkuuuuu.</p></div></div>
                 </div>
                 <div class="memory-fragment f2" onclick="toggleMem('m2',this)">
                     <span class="mat-icon">school</span>
-                    <div class="mem-card" id="m2"><div class="mem-card-inner"><p class="mem-year">September 2011</p><h3 class="mem-title">Mimpi Pertama</h3><p class="mem-desc">Melangkah ke dunia belajar, menemukan sahabat pertama dan kenangan abadi.</p></div></div>
+                    <div class="mem-card" id="m2"><div class="mem-card-inner"><p class="mem-year">September 2011</p><h3 class="mem-title">Perjalanan Awal</h3><p class="mem-desc">Melangkah ke dunia belajar, pertama dan sekelas sama bububbb yang no expect.</p></div></div>
                 </div>
                 <div class="memory-fragment f3" onclick="toggleMem('m3',this)">
                     <span class="mat-icon">auto_awesome</span>
-                    <div class="mem-card" id="m3"><div class="mem-card-inner"><p class="mem-year">Juni 2021</p><h3 class="mem-title">Sang Bintang Mekar</h3><p class="mem-desc">Tumbuh menjadi wanita muda yang berbinar dengan mimpi-mimpi besar dan hati yang lebih besar.</p></div></div>
+                    <div class="mem-card" id="m3"><div class="mem-card-inner"><p class="mem-year">Juni 2021</p><h3 class="mem-title">Sang Bintang Mekar</h3><p class="mem-desc">Cihuyy tumbuh menjadi wanita muda yang berbinar dengan mimpi-mimpi besar dan hati yang lebih besar.</p></div></div>
                 </div>
                 <div class="memory-fragment f4" onclick="toggleMem('m4',this)">
                     <span class="mat-icon fill">celebration</span>
-                    <div class="mem-card" id="m4"><div class="mem-card-inner"><p class="mem-year">19 Juni 2026</p><h3 class="mem-title">Twenty-One</h3><p class="mem-desc">Memasuki babak baru penuh anugerah, kebijaksanaan, dan kemungkinan yang tak terbatas.</p></div></div>
+                    <div class="mem-card" id="m4"><div class="mem-card-inner"><p class="mem-year">19 Juni 2026</p><h3 class="mem-title">Twenty-One</h3><p class="mem-desc">Memasuki babak baru Hajar segala rintangannnn bareng ayanggg.</p></div></div>
                 </div>
                 <div class="memory-fragment f5" onclick="toggleMem('m5',this)">
                     <span class="mat-icon">psychology</span>
-                    <div class="mem-card" id="m5"><div class="mem-card-inner"><p class="mem-year">Setiap Hari</p><h3 class="mem-title">Kekuatan Tersembunyi</h3><p class="mem-desc">Ketangguhan yang tak terlihat namun selalu ada — menjadi fondasi dari semua yang kamu bangun.</p></div></div>
+                    <div class="mem-card" id="m5"><div class="mem-card-inner"><p class="mem-year">Setiap Hari</p><h3 class="mem-title">Kekuatan Tersembunyi</h3><p class="mem-desc">Ketangguhan yang tak terlihat namun selalu ada, menjadi fondasi dari semua yang kamu bangun.</p></div></div>
                 </div>
             </div>
         </section>
@@ -2393,8 +2363,8 @@
                 <div class="song-art" id="song-art">
                     <span class="mat-icon fill">music_note</span>
                 </div>
-                <p class="song-title">Pesan Spesial Untukmu</p>
-                <p class="song-artist">Dari Hati yang Tulus ✦</p>
+                <p class="song-title">Tunggal Eka</p>
+                <p class="song-artist">Mas Dennn</p>
                 <div class="visualizer" id="visualizer"></div>
                 <div class="progress-wrap">
                     <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -2420,24 +2390,31 @@
             </div>
 
             <div class="future-grid reveal">
-                <div class="future-card">
-                    <p class="future-from">dari Ibu</p>
-                    <p class="future-text">"Anakku, 21 tahun bukanlah akhir dari perjalanan, tapi awal dari babak yang lebih besar. Semoga setiap langkahmu selalu ditemani cahaya dan kebaikan."</p>
-                </div>
-                <div class="future-card">
-                    <p class="future-from">dari Sahabat</p>
-                    <p class="future-text">"Wirdad, di usia ini aku berdoa agar kamu terus berani bermimpi, dan dunia akan membalas dengan kejutan-kejutan indah yang tak pernah kamu duga."</p>
-                </div>
-                <div class="future-card">
-                    <p class="future-from">dari Kakak</p>
-                    <p class="future-text">"Adikku tersayang, masa depanmu seluas langit. Jangan pernah ragu untuk terbang tinggi, karena kamu punya sayap yang kuat."</p>
-                </div>
-            </div>
+    <div class="future-card">
+        <p class="future-from">dari Damar</p>
+        <p class="future-text">
+            "Selamat 21 tahun yaa. Semoga semua hal yang kamu perjuangkan pelan-pelan menemukan jalannya. Tetap jadi pribadi yang kuat, baik, dan jangan lupa bahagia. Aku selalu doain yang terbaik buat kamu."
+        </p>
+    </div>
 
+    <div class="future-card">
+        <p class="future-from">dari Wilda</p>
+        <p class="future-text">
+            "Wirdad, semoga di umur yang baru ini kamu makin banyak ketawa, makin sedikit sedihnya, dan semua harapan baikmu bisa satu per satu terwujud. Tetap semangat dan jangan pernah meragukan dirimu sendiri ya."
+        </p>
+    </div>
+
+    <div class="future-card">
+        <p class="future-from">dari Tim Sukses</p>
+        <p class="future-text">
+            "Selamat bertambah usia! Semoga perjalananmu ke depan dipenuhi keberuntungan, kesehatan, rezeki yang lancar, dan orang-orang baik di sekitarmu. Tetap melangkah dengan percaya diri, karena masa depan yang keren sedang menunggumu."
+        </p>
+    </div>
+</div>
             <div class="write-future reveal">
                 <div class="future-input-card">
                     <h3>✧ Tuliskan Mimpimu</h3>
-                    <p class="sub-guidance">Sebuah harapan, doa, atau visi untuk perjalanan Wirdad ke depan.</p>
+                    <p class="sub-guidance">Sebuah harapan, doa, atau visi untuk perjalanan Sayang ke depan.</p>
                     <input id="sender-name-future" type="text" placeholder="Namamu..." />
                     <textarea id="future-text" placeholder="Tulis sesuatu yang tulus…"></textarea>
                     <button class="send-future-btn" onclick="sendFutureLetter()">✧ Kirim Surat</button>
@@ -2457,15 +2434,21 @@
                 <a href="#journey">Kenangan</a>
                 <a href="#future-letter">Masa Depan</a>
             </div>
-            <p class="footer-credit">Est. 2005 · Designed with Eternal Bloom ✦</p>
+            <p class="footer-credit">Est. 2005 · Designed with Love</p>
         </footer>
 
     </div>
     <!-- ─── END MAIN ─── -->
 
-    <!-- ─── AUDIO ─── -->
+    <!-- ═══════════════════════════════════════════════════
+         🎵  CARA MENGGANTI MUSIK:
+         Ganti URL di src="" di bawah ini dengan URL file musikmu.
+         Support format: MP3, WAV, OGG, AAC.
+         Contoh:
+         <source src="lagu-ulang-tahun.mp3" type="audio/mpeg" />
+         ═══════════════════════════════════════════════════ -->
     <audio id="audio" loop preload="auto">
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+        <source src="music/lagu.mp3" type="audio/mpeg" />
     </audio>
 
     <script>
@@ -2530,7 +2513,6 @@
                 startCountdown();
                 startRevealObserver();
                 startParallaxEffects();
-                startPolaroidMouseEffect();
 
                 document.getElementById('unlock-hint').textContent = '✨ Selamat datang, Wirdad! ✨';
                 document.getElementById('unlock-hint').style.color = 'rgba(255,179,181,0.9)';
@@ -2651,7 +2633,7 @@
         }
 
         // ═══════════════════════════════════════════════════
-        //  PARALLAX & MOUSE EFFECTS
+        //  PARALLAX
         // ═══════════════════════════════════════════════════
 
         function startParallaxEffects() {
@@ -2665,63 +2647,6 @@
                 }
             }, { passive: true });
         }
-
-        function startPolaroidMouseEffect() {
-            document.querySelectorAll('.polaroid').forEach(el => {
-                el.addEventListener('mousemove', (e) => {
-                    const rect = el.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const rotateX = ((y - centerY) / 20) * 0.8;
-                    const rotateY = ((centerX - x) / 20) * 0.8;
-                    const rot = parseFloat(el.style.getPropertyValue('--rot')) || 0;
-                    el.style.transform =
-                        `rotate(${rot}deg) perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-                    el.style.setProperty('--mx', ((x / rect.width) * 100) + '%');
-                    el.style.setProperty('--my', ((y / rect.height) * 100) + '%');
-                });
-                el.addEventListener('mouseleave', () => {
-                    const rot = parseFloat(el.style.getPropertyValue('--rot')) || 0;
-                    el.style.transform = `rotate(${rot}deg)`;
-                });
-            });
-        }
-
-        // ═══════════════════════════════════════════════════
-        //  COLLAGE LIGHTBOX
-        // ═══════════════════════════════════════════════════
-
-        document.querySelectorAll('.collage-item').forEach(item => {
-            item.addEventListener('click', function() {
-                const img = this.querySelector('img');
-                const label = this.querySelector('.collage-label');
-                const lightbox = document.getElementById('lightbox');
-                const lightboxImg = document.getElementById('lightbox-img');
-                const lightboxLabel = document.getElementById('lightbox-label');
-
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-                lightboxLabel.textContent = label ? label.textContent : 'Momen';
-                lightbox.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            });
-        });
-
-        function closeLightbox() {
-            const lightbox = document.getElementById('lightbox');
-            lightbox.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        document.getElementById('lightbox').addEventListener('click', function(e) {
-            if (e.target === this) closeLightbox();
-        });
 
         // ═══════════════════════════════════════════════════
         //  WEBGL BG
@@ -2951,9 +2876,8 @@
                 entries.forEach(e => {
                     if (e.isIntersecting) {
                         e.target.classList.add('visible');
-                        if (e.target.classList.contains('future-grid') || e.target.classList.contains(
-                                'gallery-grid') || e.target.classList.contains('collage-grid')) {
-                            const items = e.target.querySelectorAll('.future-card, .polaroid, .collage-item');
+                        if (e.target.classList.contains('future-grid')) {
+                            const items = e.target.querySelectorAll('.future-card');
                             items.forEach((el, i) => {
                                 setTimeout(() => el.classList.add('visible'), i * 80);
                             });
@@ -2962,7 +2886,7 @@
                 });
             }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
             document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-            document.querySelectorAll('.future-card, .polaroid, .collage-item').forEach(el => {
+            document.querySelectorAll('.future-card').forEach(el => {
                 if (!el.classList.contains('reveal')) {
                     el.classList.add('reveal');
                     obs.observe(el);
@@ -3113,6 +3037,7 @@
             });
         }
 
+        // input focus styles
         document.getElementById('sender-name-future').addEventListener('focus', e => e.target.style.borderColor =
             'rgba(255,179,181,0.35)');
         document.getElementById('sender-name-future').addEventListener('blur', e => e.target.style.borderColor =
@@ -3122,6 +3047,7 @@
         document.getElementById('future-text').addEventListener('blur', e => e.target.style.borderColor =
             'rgba(255,255,255,0.08)');
 
+        // future card mouse glow
         document.querySelectorAll('.future-card').forEach(el => {
             el.addEventListener('mousemove', e => {
                 const rect = el.getBoundingClientRect();
@@ -3131,7 +3057,70 @@
         });
 
         // ═══════════════════════════════════════════════════
-        //  KEYBOARD SUPPORT
+        //  COLLAGE — LIGHTBOX FUNCTIONALITY
+        // ═══════════════════════════════════════════════════
+
+        let currentIndex = 0;
+        const items = document.querySelectorAll('.collage-item');
+        const totalItems = items.length;
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lbImage');
+        const lbCounter = document.getElementById('lbCounter');
+
+        // Open lightbox on click
+        items.forEach((item, index) => {
+            item.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const img = this.querySelector('img');
+                if (img) {
+                    currentIndex = index;
+                    openLightbox(img.src);
+                }
+            });
+        });
+
+        function openLightbox(src) {
+            lbImg.src = src;
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            updateCounter();
+        }
+
+        function closeLightbox() {
+            lb.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateLightbox(direction) {
+            currentIndex = (currentIndex + direction + totalItems) % totalItems;
+            const img = items[currentIndex].querySelector('img');
+            if (img) {
+                lbImg.src = img.src;
+                updateCounter();
+                // subtle animation
+                lbImg.style.transition = 'none';
+                lbImg.style.opacity = '0.6';
+                requestAnimationFrame(() => {
+                    lbImg.style.transition = 'opacity 0.25s ease';
+                    lbImg.style.opacity = '1';
+                });
+            }
+        }
+
+        function updateCounter() {
+            lbCounter.textContent = `${currentIndex + 1} / ${totalItems}`;
+        }
+
+        // Keyboard navigation for lightbox
+        document.addEventListener('keydown', (e) => {
+            if (!lb.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+        });
+
+        // ═══════════════════════════════════════════════════
+        //  KEYBOARD SUPPORT FOR GATEWAY
         // ═══════════════════════════════════════════════════
 
         document.addEventListener('keydown', e => {
@@ -3151,9 +3140,9 @@
             }
         });
 
-        console.log('✨ Wirdad Hifa · 21st Birthday — Kolase 8 Foto ✨');
-        console.log('📸 Ganti foto di <div class="collage-grid"> dan <div class="gallery-grid">');
-        console.log('🎵 Ganti musik di <audio id="audio">');
+        console.log('✨ Wirdad Hifa · 21st Birthday — Kolase dengan 8 Foto ✨');
+        console.log('📸 Ganti foto di bagian <div class="collage-grid">');
+        console.log('🎵 Ganti musik di bagian <audio id="audio">');
     </script>
 
 </body>
